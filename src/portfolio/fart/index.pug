@@ -1,0 +1,38 @@
+---
+layout: layouts/base.pug
+title: Fart
+short: Internet speed test without ads or login.
+description: Progressive web app for measuring your internet speed, using Measurement Lab's NDT7 test with a Cloudflare fallback. No ads, no account, history stored on your device.
+keywords: PWA, TypeScript, NDT7
+created: 2026
+date: 2026-12-11
+---
+
+include /mixins.pug
+
+section(itemscope itemtype="http://schema.org/CreativeWork")
+	.content
+		h1 Portfolio
+		include /portfolio-header.pug
+
+		p <a href="https://fart.michelsen.dk">Fart</a> is an internet speed test. The name is Danish for speed, which is also the whole point: the big speed test sites are full of ads, so I made my own without any. There is no login either, just tap the gauge and it measures your download and upload speed.
+
+		p Fart is a <abbr title="Progressive Web App">PWA</abbr>, so it runs in the browser on any phone or computer and can be installed to the home screen like a native app.
+
+	.banner
+		.content
+			.grid
+				+picture("iphone1.png", 259, 500, "Tap the gauge to start a speed test")
+				+picture("iphone2.png", 259, 500, "History grouped by location with peak and average speeds")
+
+	.content
+		h3 How it works
+
+		p The measurement uses Measurement Lab's <a href="https://www.measurementlab.net/tests/ndt/">NDT7</a> test against the nearest server, picked from your GPS position or IP address, with Cloudflare's speed endpoints as a fallback. Your test history is stored locally on the device and grouped by location, so you can compare home, work and everywhere else. Nothing is uploaded anywhere.
+
+		h3 Try it
+
+		p Go to <a href="https://fart.michelsen.dk/">fart.michelsen.dk</a> in your browser and tap the gauge. On a phone it can be added to the home screen for one-tap access.
+
+		p
+			a(href="/portfolio/") ← Back to Portfolio
