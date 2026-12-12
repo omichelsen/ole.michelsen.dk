@@ -10,7 +10,7 @@
   "author": "Ole Bjørn Michelsen",
   "license": "ISC",
   "type": "module",
-  "packageManager": "pnpm@10.33.1",
+  "packageManager": "pnpm@12.18.0",
   "scripts": {
     "build": "eleventy",
     "dev": "netlify dev",
