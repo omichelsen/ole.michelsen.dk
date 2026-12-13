@@ -24,8 +24,7 @@
     "@11ty/eleventy-fetch": "^6.0.1",
     "autosize": "^6.0.1",
     "clean-css": "^5.3.3",
-    "terser": "^5.51.4",
-    "uglify-es": "^3.3.9"
+    "terser": "^5.51.4"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
@@ -38,13 +37,9 @@
     "gulp": "^5.0.1",
     "gulp-autoprefixer": "10.0.0",
     "gulp-clean-css": "^4.3.0",
-    "gulp-json-editor": "^2.6.0",
     "gulp-sass": "^6.0.1",
-    "gulp-streamify": "1.0.2",
     "pug": "^3.0.4",
-    "request": "^2.88.2",
-    "sass": "^1.109.0",
-    "vinyl-source-stream": "^2.0.0"
+    "sass": "^1.109.0"
   },
   "prettier": "eslint-config-omichelsen/.prettierrc"
 }

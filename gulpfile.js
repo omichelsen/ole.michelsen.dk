@@ -1,64 +1,57 @@
+import { writeFile } from 'node:fs/promises'
 import gulp from 'gulp'
 import autoprefixer from 'gulp-autoprefixer'
 import cleanCSS from 'gulp-clean-css'
-import jeditor from 'gulp-json-editor'
 import gulpSass from 'gulp-sass'
-import streamify from 'gulp-streamify'
-import request from 'request'
 import * as sassCompiler from 'sass'
-import source from 'vinyl-source-stream'
 
 const sass = gulpSass(sassCompiler)
 
+const writeJson = async (file, url, options, transform) => {
+  const response = await fetch(url, options)
+  if (!response.ok) {
+    throw new Error(`Fetching ${file} failed: ${response.status}`)
+  }
+  const data = transform(await response.json())
+  await writeFile(`./src/_data/${file}`, `${JSON.stringify(data, null, 2)}\n`)
+}
+
 export const flickr = () =>
-  request(
-    'https://api.flickr.com/services/rest/?method=flickr.photosets.getList&api_key=62b36a8cf6e44b19d379f36b51bb4535&format=json&nojsoncallback=1&user_id=16324363@N07&primary_photo_extras=url_s'
+  writeJson(
+    'flickr.json',
+    'https://api.flickr.com/services/rest/?method=flickr.photosets.getList&api_key=62b36a8cf6e44b19d379f36b51bb4535&format=json&nojsoncallback=1&user_id=16324363@N07&primary_photo_extras=url_s',
+    undefined,
+    (json) =>
+      json.photosets.photoset.map((set) => ({
+        id: set.id,
+        title: set.title._content,
+        thumbnail: {
+          url: set.primary_photo_extras.url_s,
+          width: set.primary_photo_extras.width_s,
+          height: set.primary_photo_extras.height_s,
+        },
+      }))
   )
-    .pipe(source('flickr.json'))
-    .pipe(
-      streamify(
-        jeditor((json) =>
-          json.photosets.photoset.map((set) => ({
-            id: set.id,
-            title: set.title._content,
-            thumbnail: {
-              url: set.primary_photo_extras.url_s,
-              width: set.primary_photo_extras.width_s,
-              height: set.primary_photo_extras.height_s,
-            },
-          }))
-        )
-      )
-    )
-    .pipe(gulp.dest('./src/_data'))
 
 export const github = () =>
-  request({
-    url: 'https://api.github.com/users/omichelsen/repos',
-    headers: {
-      'User-Agent': 'request',
-    },
-  })
-    .pipe(source('github.json'))
-    .pipe(
-      streamify(
-        jeditor((res) =>
-          res
-            .filter(({ fork }) => !fork)
-            .sort(({ watchers_count: a }, { watchers_count: b }) => b - a)
-            .map(
-              ({ description, html_url, language, name, watchers_count }) => ({
-                description,
-                html_url,
-                language,
-                name,
-                watchers_count,
-              })
-            )
+  writeJson(
+    'github.json',
+    'https://api.github.com/users/omichelsen/repos',
+    { headers: { 'User-Agent': 'ole.michelsen.dk' } },
+    (res) =>
+      res
+        .filter(({ fork }) => !fork)
+        .sort(({ watchers_count: a }, { watchers_count: b }) => b - a)
+        .map(
+          ({ description, html_url, language, name, watchers_count }) => ({
+            description,
+            html_url,
+            language,
+            name,
+            watchers_count,
+          })
         )
-      )
-    )
-    .pipe(gulp.dest('./src/_data'))
+  )
 
 export const styles = () =>
   gulp

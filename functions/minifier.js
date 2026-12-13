@@ -1,40 +1,32 @@
 const CleanCSS = require('clean-css')
-const UglifyJS = require('uglify-es')
+const { minify } = require('terser')
 
-exports.handler = (event, context, callback) => {
-  if (!event.httpMethod === 'post' || !event.body) {
-    return callback(null, { statusCode: 406 })
+exports.handler = async (event) => {
+  if (event.httpMethod !== 'POST' || !event.body) {
+    return { statusCode: 406 }
   }
 
   const body = JSON.parse(event.body)
 
   let result
 
-  try {
-    if (body.js) {
-      result = UglifyJS.minify(body.js)
-    } else if (body.css) {
-      const output = new CleanCSS().minify(body.css)
-      result = {
-        error: output.errors[0],
-        code: output.styles,
-      }
+  if (body.js) {
+    result = await minify(body.js)
+  } else if (body.css) {
+    const output = new CleanCSS().minify(body.css)
+    if (output.errors[0]) {
+      throw new Error(output.errors[0])
     }
-  } catch (error) {
-    result = { error }
+    result = { code: output.styles }
   }
 
-  if (result.error) {
-    callback(result.error)
-  } else {
-    callback(null, {
-      statusCode: 200,
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json; chartset=utf-8',
-        'Access-Control-Allow-Origin': '*',
-      },
-      body: JSON.stringify({ output: result.code }),
-    })
+  return {
+    statusCode: 200,
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json; charset=utf-8',
+      'Access-Control-Allow-Origin': '*',
+    },
+    body: JSON.stringify({ output: result.code }),
   }
 }
