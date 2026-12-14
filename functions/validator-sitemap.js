@@ -9,11 +9,11 @@ const fetchRaw = (url) =>
       .get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
         if (res.statusCode !== 200) {
           res.resume()
-          return reject(
-            new Error(
-              `fetch statusCode=${res.statusCode} statusMessage=${res.statusMessage}`
-            )
+          const err = new Error(
+            `fetch ${url}: ${res.statusCode} ${res.statusMessage}`
           )
+          err.status = res.statusCode
+          return reject(err)
         }
 
         let raw = ''
@@ -57,7 +57,8 @@ exports.handler = async (event) => {
   } catch (err) {
     console.error(err.message)
     return {
-      statusCode: 502,
+      // Pass the upstream status through (404 stays 404, not 502)
+      statusCode: err.status || 502,
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
       body: JSON.stringify({ error: err.message }),
     }

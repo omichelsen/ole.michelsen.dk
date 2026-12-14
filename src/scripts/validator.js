@@ -92,12 +92,15 @@ const getJsonWithRetry = async (url, attempt = 0) => {
 const toggleSubmitButton = (disabled = false) =>
   (document.querySelector('input[type=submit]').disabled = disabled)
 
-const getJson = (url) =>
-  fetch(url).then((res) => {
-    if (!res.ok) {
-      const err = new Error(`${res.status} ${res.statusText}`)
-      err.status = res.status
-      throw err
-    }
-    return res.json()
-  })
+const getJson = async (url) => {
+  const res = await fetch(url)
+  if (!res.ok) {
+    // Functions return {error: "..."} - show that, it says what
+    // actually failed (e.g. the upstream 404) instead of a bare status
+    const data = await res.json().catch(() => null)
+    const err = new Error(data?.error || `${res.status} ${res.statusText}`)
+    err.status = res.status
+    throw err
+  }
+  return res.json()
+}

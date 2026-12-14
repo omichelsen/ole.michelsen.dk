@@ -34,7 +34,8 @@ exports.handler = async (event) => {
       headers: { 'User-Agent': 'Mozilla/5.0' },
     })
     if (!page.ok) {
-      return fail(502, `fetch ${doc}: ${page.status} ${page.statusText}`)
+      // Pass the upstream status through (404 stays 404, not 502)
+      return fail(page.status, `fetch ${doc}: ${page.status} ${page.statusText}`)
     }
     const html = await page.text()
 
