@@ -3,45 +3,30 @@
 mixin date(d, t)
 	time(datetime=d itemprop=t)= prettyDate(d)
 
-mixin pictureAvif(fileName, width, height, alt)
+mixin picture(path, width, height, alt, retina = true, converted = false)
+	- var ext = converted ? '.jpg' : path.substr(path.length - 4);
+	- var base = converted ? `converted/${path}` : path.slice(0, -4);
+	- var one = converted ? '@1x' : '';
 	picture
 		source(
-			srcset=`converted/${fileName.concat('@1x.avif')}, converted/${fileName.concat('@2x.avif')} 2x`
+			srcset=retina ? `${base}${one}.avif, ${base}@2x.avif 2x` : `${base}${one}.avif`
 			type="image/avif"
 		)
 		source(
-			srcset=`converted/${fileName.concat('@1x.webp')}, converted/${fileName.concat('@2x.webp')} 2x`
+			srcset=retina ? `${base}${one}.webp, ${base}@2x.webp 2x` : `${base}${one}.webp`
 			type="image/webp"
 		)
 		img(
 			alt=alt
-			src=`converted/${fileName}@1x.jpg`
-			srcset=`converted/${fileName.concat('@2x.jpg')} 2x`
-			width=width
-			height=height
-			loading="lazy"
-		)
-
-mixin picture(path, width, height, alt, retina = true)
-	- var ext = path.substr(path.length - 4);
-	- var base = path.slice(0, -4);
-	picture
-		source(
-			srcset=retina ? `${base}.avif, ${base}@2x.avif 2x` : `${base}.avif`
-			type="image/avif"
-		)
-		source(
-			srcset=retina ? `${base}.webp, ${base}@2x.webp 2x` : `${base}.webp`
-			type="image/webp"
-		)
-		img(
-			alt=alt
-			src=path
+			src=converted ? `${base}@1x.jpg` : path
 			srcset=retina ? `${base}@2x${ext} 2x` : null
 			width=width
 			height=height
 			loading="lazy"
 		)&attributes(attributes)
+
+mixin pictureAvif(fileName, width, height, alt)
+	+picture(fileName, width, height, alt, true, true)
 
 mixin appStore(url, alt)
 	a(href=url target="_blank")
