@@ -32,7 +32,6 @@ netlify dev
 
 # invoke lambda
 netlify functions:invoke validator-sitemap --querystring "url=https://ole.michelsen.dk/sitemap.xml"
-netlify functions:invoke validator-proxy --querystring "url=https://ole.michelsen.dk/"
 ```
 
 ## Scripts

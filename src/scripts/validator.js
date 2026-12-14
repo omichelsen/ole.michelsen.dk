@@ -1,5 +1,8 @@
 const apiSitemap = '/.netlify/functions/validator-sitemap'
-const apiValidator = '/.netlify/functions/validator-proxy'
+// W3C serves Access-Control-Allow-Origin: *, so validation runs
+// client-side. Only the sitemap fetch still needs a function, since
+// arbitrary sites don't send CORS headers for their sitemap files.
+const apiValidator = 'https://validator.w3.org/nu/?level=error&out=json&doc='
 
 const delay = 1000
 const requestLimit = 100000
@@ -59,13 +62,16 @@ const handleResponse = async (data = []) => {
 const validate = async (index, uri) => {
   try {
     const data = await getJsonWithRetry(
-      `${apiValidator}?url=${encodeURIComponent(uri)}`
+      `${apiValidator}${encodeURIComponent(uri)}`
     )
+    const errors = data.messages.length
+    const report =
+      apiValidator.replace('&out=json', '') + encodeURIComponent(uri)
     document.querySelector(`#loading${index}`).innerHTML = `<a href="${
-      data.report
+      report
     }" target="_blank" rel="noopener noreferrer" style="color:${
-      data.valid == 'Passed' ? '#006400' : '#B00'
-    }">${data.valid == 'Passed' ? 'Passed' : data.error}</a>`
+      errors ? '#B00' : '#006400'
+    }">${errors ? `${errors} error(s)` : 'Passed'}</a>`
   } catch (err) {
     // Show the failure instead of leaving the spinner (and the
     // disabled submit button) stuck forever
@@ -75,13 +81,15 @@ const validate = async (index, uri) => {
   }
 }
 
-// W3C rate-limits bursts with 429; wait and retry a couple of times
-// instead of failing the whole batch run.
+// W3C rate-limits bursts with 429; wait and retry instead of failing
+// the whole batch run. Its 429 responses carry no CORS header, so in
+// a browser they surface as an opaque fetch TypeError with no status
+// - retry those too.
 const getJsonWithRetry = async (url, attempt = 0) => {
   try {
     return await getJson(url)
   } catch (err) {
-    if (err.status !== 429 || attempt >= 4) {
+    if ((err.status && err.status !== 429) || attempt >= 4) {
       throw err
     }
     await new Promise((resolve) => setTimeout(resolve, 10000))
