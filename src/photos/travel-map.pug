@@ -3,7 +3,7 @@ layout: layouts/base.pug
 title: World Travel Map
 description: Selected photographic waypoints for all the places I have visited around the world, plotted on a world map using GPS EXIF image data.
 date: 2015-06-12
-dateModified: 2022-11-18
+dateModified: 2026-12-14
 className: photos
 ---
 
@@ -11,14 +11,18 @@ className: photos
   #map-canvas
   .images
     for image, key in exif
-      img(
-        alt=key.replace('.jpg', '')
-        class='image-fixed'
-        data-echo=`/photos/travel-map/converted/${encodeURIComponent(key)}`
-        src='/images/0.png'
-        width=image.width
-        height=image.height
-      )
+      picture.image-fixed(data-key=key)
+        source(
+          srcset=`/photos/travel-map/converted/${encodeURIComponent(key)}`
+          type='image/avif'
+        )
+        img(
+          alt=''
+          src=`/photos/travel-map/converted/${encodeURIComponent(key.replace('.avif', '.webp'))}`
+          width=image.width
+          height=image.height
+          loading='lazy'
+        )
 
 script(src=`https://maps.googleapis.com/maps/api/js?key=${global.services.maps}`)
 script(src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js")
@@ -27,5 +31,3 @@ script
   != `const locations = ${JSON.stringify(exif)};`
 script
   include ../scripts/travel-map.js
-script
-  include ../scripts/echo.js

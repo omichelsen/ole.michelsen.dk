@@ -67,7 +67,12 @@ $travel-map-image-spacing: 3px;
     margin: 0 auto;
 
     .image-fixed {
+      display: block;
       margin: $travel-map-image-spacing;
+
+      img {
+        display: block;
+      }
       min-height: 100px;
       min-width: 100px;
       background: rgba(244, 244, 244, 0.3);

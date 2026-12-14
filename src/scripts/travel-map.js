@@ -17,7 +17,7 @@ function initialize() {
       position: new google.maps.LatLng(locations[img].lat, locations[img].lng),
       map: map,
     })
-    marker.id = img.replace('.jpg', '')
+    marker.id = img
     // Overwrite image obj with Marker object instead
     locations[img] = marker
   }
@@ -70,11 +70,7 @@ function initialize() {
     if (marker) marker.setAnimation(null)
 
     // Activate new pin
-    const path = this.dataset.echo
-    const filename = decodeURIComponent(
-      path.substring(path.lastIndexOf('/') + 1)
-    ).replace('webp', 'jpg')
-    marker = locations[filename]
+    marker = locations[this.dataset.key]
     marker.setAnimation(google.maps.Animation.BOUNCE)
     map.panTo(marker.getPosition())
 
@@ -99,15 +95,11 @@ function initialize() {
   google.maps.event.addListener(map, 'idle', function () {
     const bounds = map.getBounds()
     for (const img of Object.values(locations)) {
-      const elmImg = document.querySelector(`[alt="${img.id}"]`)
+      const elmImg = document.querySelector(`[data-key="${CSS.escape(img.id)}"]`)
       const isVisible = bounds.contains(img.getPosition())
       elmImg.style.display = isVisible ? 'block' : 'none'
     }
     msnry.layout()
-    setTimeout(
-      () => document.dispatchEvent(new Event('layout')), // triggers echo.js
-      200
-    )
   })
 }
 
