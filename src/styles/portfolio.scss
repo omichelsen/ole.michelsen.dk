@@ -17,7 +17,6 @@
       margin: $spacing;
       width: 300px;
       max-width: calc(100% - #{$spacing * 2});
-      height: 287px;
       background: #efefef;
       border: 1px solid #ddd;
       border-radius: 16px;
@@ -46,7 +45,8 @@
     }
 
     .thumbnail {
-      flex: 1;
+      flex: none;
+      aspect-ratio: 3 / 2;
       background-color: #fff;
       background-position: center;
       background-repeat: no-repeat;
