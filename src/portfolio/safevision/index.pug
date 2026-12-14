@@ -6,15 +6,16 @@ created: 2009
 date: 2009-10-07
 ---
 
+include /mixins.pug
 .grid
   div
     ul
       li
-        img.frame(src='products.jpg' alt='Product page showing a range of products and prices' width='450' height='427')
+        +picture("products.jpg", 450, 427, "Product page showing a range of products and prices", false)(class="frame")
       li
-        img.frame(src='support.jpg' alt='Support page for extra information about returns and policies' width='450' height='269')
+        +picture("support.jpg", 450, 269, "Support page for extra information about returns and policies", false)(class="frame")
       li
-        img.frame(src='files.jpg' alt='Files download site containing all software and manuals for the Ernitec products' width='450' height='345')
+        +picture("files.jpg", 450, 345, "Files download site containing all software and manuals for the Ernitec products", false)(class="frame")
   div
     p SafeVision is a surveillance company selling cameras and accessories and monitors.
     p

@@ -12,9 +12,11 @@ style
   each item in collections.portfolio
     - const path = `/portfolio/${item.fileSlug}/`;
     - const img = path + (item.data.image || 'thumb.png');
-    != `.${item.fileSlug} .thumbnail{background-image:url(${img})}`
-    if !/\.svg$/.test(img)
-      != `@media(-webkit-min-device-pixel-ratio:2),(min-resolution: 2dppx){.${item.fileSlug} .thumbnail{background-image:url(${img.replace(/\.(\w{3})$/, '@2x.$1')})}}`
+    if /\.svg$/.test(img)
+      != `.${item.fileSlug} .thumbnail{background-image:url(${img})}`
+    else
+      - const base = img.replace(/\.\w{3}$/, '');
+      != `.${item.fileSlug} .thumbnail{background-image:url(${img});background-image:image-set(url(${base}.avif) type("image/avif") 1x,url(${base}@2x.avif) type("image/avif") 2x,url(${base}.webp) type("image/webp") 1x,url(${base}@2x.webp) type("image/webp") 2x,url(${img}) 1x,url(${base}@2x.png) 2x)}`
 <!--/email_off-->
 
 .content

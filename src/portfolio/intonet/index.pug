@@ -7,18 +7,19 @@ created: 2005
 date: 2005-11-08
 ---
 
+include /mixins.pug
 p A company started by a friend and I, offering IT and phone solutions to small businesses. Page was meant as advertisement and contact information. The implementation was simple <abbr title='Active Server Pages 3.0'>ASP</abbr> (VBScript).
 // more
 ul.screenshots
   li
-    img(src='1l.png', alt='Front', width='400', height='305')
+    +picture("1l.png", 400, 305, "Front", false)
   li
-    img(src='2l.png', alt='System Solutions', width='400', height='305')
+    +picture("2l.png", 400, 305, "System Solutions", false)
   li
-    img(src='3l.png', alt='Telephones', width='400', height='305')
+    +picture("3l.png", 400, 305, "Telephones", false)
   li
-    img(src='4l.png', alt='Webdesign', width='400', height='305')
+    +picture("4l.png", 400, 305, "Webdesign", false)
   li
-    img(src='5l.png', alt='Solution offers', width='400', height='305')
+    +picture("5l.png", 400, 305, "Solution offers", false)
   li
-    img(src='6l.png', alt='Contact', width='400', height='305')
+    +picture("6l.png", 400, 305, "Contact", false)

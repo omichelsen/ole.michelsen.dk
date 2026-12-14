@@ -6,6 +6,7 @@ created: 1999-2001
 date: 2001-11-12
 ---
 
+include /mixins.pug
 p
   a(href='https://www.hnp.dk/' hreflang='da' rel='external') Hillerød NetParty (HNP)
   | &nbsp;was an association located in Hillerød, with the purpose of hosting&nbsp;
@@ -29,23 +30,23 @@ p
 ul.screenshots
   li
     h4 Front
-    img.frame(src='hnp-front.jpg' alt='Front' width='400' height='378')
+    +picture("hnp-front.jpg", 400, 378, "Front", false)(class="frame")
   li
     h4 Crew organizing the events
-    img.frame(src='hnp-crew.jpg' alt='List of crew members organizing the parties' width='400' height='378')
+    +picture("hnp-crew.jpg", 400, 378, "List of crew members organizing the parties", false)(class="frame")
   li
     h4 Tagwall
-    img.frame(src='hnp-tagwall.jpg' alt='Tagwall' width='400' height='378')
+    +picture("hnp-tagwall.jpg", 400, 378, "Tagwall", false)(class="frame")
   li
     h4 History &amp; pictures
-    img.frame(src='hnp-history-5.jpg' alt='History and pictures from the parties' width='400' height='378')
+    +picture("hnp-history-5.jpg", 400, 378, "History and pictures from the parties", false)(class="frame")
 h3 Setting up
 p
   | Here are some photos from one of the parties, held in Hillerødholmsskolen. The tables were arranged in sections, and setup so each seat had access to a 100 Mbit/s network connection and 2 AC plugs. The centre stage was for music events and projection of animation and movie competitions as well as game finals.
 ul.screenshots
   li
     h4 The main hall
-    img.frame(src='hnp7-1.jpg' alt='Main hall, setup from HNP#7' width='400', height='300')
+    +picture("hnp7-1.jpg", 400, 300, "Main hall, setup from HNP#7", false)(class="frame")
   li
     h4 The members have arrived
-    img.frame(src='hnp7-2.jpg' alt='Members computers from HNP#7', width='400' height='300')
+    +picture("hnp7-2.jpg", 400, 300, "Members computers from HNP#7", false)(class="frame")

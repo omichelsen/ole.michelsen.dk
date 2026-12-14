@@ -6,6 +6,7 @@ created: 2002
 date: 2002-04-23
 ---
 
+include /mixins.pug
 p
   a(href='https://facaderens.dk/' hreflang='da' rel='external') Cortex Facaderens ApS
   | &nbsp;is a company which cleans/restores facades on buildings. Features a Flash intro. Flash menu is a bit unorthodox, but was a requirement from the customer. Site used some&nbsp;
@@ -16,4 +17,4 @@ ul.screenshots
   each image in ['About.png', 'Content.png', 'Front.png']
     li
       h4= image.replace('.png', '')
-      img.frame(src=`screens/${encodeURIComponent(image)}` alt=image width='400' height='259')
+      +picture(`screens/${image}`, 400, 259, image.replace('.png', ''), false)(class="frame")

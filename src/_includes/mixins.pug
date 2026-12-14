@@ -22,21 +22,26 @@ mixin pictureAvif(fileName, width, height, alt)
 			loading="lazy"
 		)
 
-mixin picture(path, width, height, alt)
+mixin picture(path, width, height, alt, retina = true)
 	- var ext = path.substr(path.length - 4);
+	- var base = path.slice(0, -4);
 	picture
 		source(
-			srcset=`${path.replace(ext, '.webp')}, ${path.replace(ext, '@2x.webp')} 2x`
+			srcset=retina ? `${base}.avif, ${base}@2x.avif 2x` : `${base}.avif`
+			type="image/avif"
+		)
+		source(
+			srcset=retina ? `${base}.webp, ${base}@2x.webp 2x` : `${base}.webp`
 			type="image/webp"
 		)
 		img(
 			alt=alt
 			src=path
-			srcset=`${path.replace(ext, `@2x${ext}`)} 2x`
+			srcset=retina ? `${base}@2x${ext} 2x` : null
 			width=width
 			height=height
 			loading="lazy"
-		)
+		)&attributes(attributes)
 
 mixin appStore(url, alt)
 	a(href=url target="_blank")

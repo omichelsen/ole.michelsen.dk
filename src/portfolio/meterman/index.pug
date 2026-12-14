@@ -6,6 +6,7 @@ created: 2009
 date: 2006-10-06
 ---
 
+include /mixins.pug
 p I developed this system to help small and medium shops manage their <a href="../sandberg/">Sandberg</a> products and organize them on the racks, that Sandberg delivers. The interface is based heavily on AJAX for front end features, which is using a special algorithm I developed in C# for automatically calculating the best placement of the products.
 
 // more
@@ -14,13 +15,7 @@ p The MeterMan system is intended for direct embedding on a vendors own website 
 
 .grid.col-3
   div
-    img.frame(
-      alt="Range Setup and Selection"
-      src="meterman-1.png"
-      srcset="meterman-1@2x.png"
-      width="280"
-      height="208"
-    )
+    +picture("meterman-1.png", 280, 208, "Range Setup and Selection", true)(class="frame")
     br
     br
     h5 MeterMan range setup
@@ -29,13 +24,7 @@ p The MeterMan system is intended for direct embedding on a vendors own website 
     p
       | Easy-to-use interface and simple configuration means, that a store can be up and running with a MeterMan product assortment in only 4 steps.
   div
-    img.frame(
-      alt="Rack layout, preview and auto-fill"
-      src="meterman-2.png"
-      srcset="meterman-2@2x.png"
-      width="280"
-      height="208"
-    )
+    +picture("meterman-2.png", 280, 208, "Rack layout, preview and auto-fill", true)(class="frame")
     br
     br
     h5 Rack layout preview
@@ -47,13 +36,7 @@ p The MeterMan system is intended for direct embedding on a vendors own website 
     p
       | The "Fill" function automates the placement of the selected products on the number of racks. The C# algorithm completes in less than 2 sec. for 20 racks, which was well below the targeted max response time for a "real-time" web request.
   div
-    img.frame(
-      alt="Labels and print options"
-      src="meterman-3.png"
-      srcset="meterman-3@2x.png"
-      width="280"
-      height="208"
-    )
+    +picture("meterman-3.png", 280, 208, "Labels and print options", true)(class="frame")
     br
     br
     h5 Print options
