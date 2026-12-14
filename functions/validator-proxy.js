@@ -1,29 +1,24 @@
-const https = require('https')
+// validator.nu (the old Nu Html Checker host) now answers 502, and the
+// official W3C service at validator.w3.org/nu/ rate-limits its GET
+// ?doc= interface with 429s (measured roughly half of requests, even
+// spaced seconds apart, and persistently from Netlify's shared egress
+// IPs). POSTing the document itself is the checker's recommended
+// service interface and is not throttled the same way, so fetch the
+// page here and POST its HTML instead of asking W3C to fetch it.
+const api = 'https://validator.w3.org/nu/?level=error&out=json'
+const reportBase = 'https://validator.w3.org/nu/?level=error&doc='
 
-// validator.nu (the old Nu Html Checker host) now answers 502; the
-// official W3C service serves the same API at validator.w3.org/nu/.
-const api = 'https://validator.w3.org/nu/?level=error&out=json&doc='
+const headers = {
+  Accept: 'application/json',
+  'Content-Type': 'application/json; charset=utf-8',
+  'Access-Control-Allow-Origin': '*',
+}
 
-const fetchJson = (url) =>
-  new Promise((resolve, reject) => {
-    https
-      .get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
-        if (res.statusCode !== 200) {
-          res.resume()
-          return reject(
-            new Error(
-              `fetch statusCode=${res.statusCode} statusMessage=${res.statusMessage}`
-            )
-          )
-        }
-
-        let raw = ''
-        res.setEncoding('utf8')
-        res.on('data', (chunk) => (raw += chunk))
-        res.on('end', () => resolve(JSON.parse(raw)))
-      })
-      .on('error', (err) => reject(err))
-  })
+const fail = (statusCode, message) => ({
+  statusCode,
+  headers,
+  body: JSON.stringify({ error: message }),
+})
 
 // Async handler: callback-based handlers were removed in Node.js 24,
 // which Netlify functions now run on (they 502 with
@@ -31,36 +26,44 @@ const fetchJson = (url) =>
 exports.handler = async (event) => {
   const doc = event.queryStringParameters?.url
   if (!doc) {
-    return { statusCode: 400, body: JSON.stringify({ error: 'Missing url' }) }
+    return fail(400, 'Missing url')
   }
 
-  // queryStringParameters arrive decoded, so re-encode before appending,
-  // otherwise a doc URL with its own query string breaks the API call.
-  const url = `${api}${encodeURIComponent(doc)}`
-
   try {
-    const data = await fetchJson(url)
-    const response = {
-      valid: data.messages.length ? 'Failed' : 'Passed',
-      error: `${data.messages.length} error(s)`,
-      report: url.replace('&out=json', ''),
+    const page = await fetch(doc, {
+      headers: { 'User-Agent': 'Mozilla/5.0' },
+    })
+    if (!page.ok) {
+      return fail(502, `fetch ${doc}: ${page.status} ${page.statusText}`)
+    }
+    const html = await page.text()
+
+    const res = await fetch(api, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'User-Agent': 'Mozilla/5.0',
+      },
+      body: html,
+    })
+    if (!res.ok) {
+      // Pass 429 through as 429 so the client knows to wait and retry
+      // instead of treating it as a hard failure.
+      return fail(res.status, `validator: ${res.status} ${res.statusText}`)
     }
 
+    const data = await res.json()
     return {
       statusCode: 200,
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json; charset=utf-8',
-        'Access-Control-Allow-Origin': '*',
-      },
-      body: JSON.stringify(response),
+      headers,
+      body: JSON.stringify({
+        valid: data.messages.length ? 'Failed' : 'Passed',
+        error: `${data.messages.length} error(s)`,
+        report: `${reportBase}${encodeURIComponent(doc)}`,
+      }),
     }
   } catch (err) {
     console.error(err.message)
-    return {
-      statusCode: 502,
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ error: err.message }),
-    }
+    return fail(502, err.message)
   }
 }

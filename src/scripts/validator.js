@@ -1,11 +1,8 @@
 const apiSitemap = '/.netlify/functions/validator-sitemap'
 const apiValidator = '/.netlify/functions/validator-proxy'
 
-const delay = 3000
+const delay = 1000
 const requestLimit = 100000
-
-let activeTimers = 0
-let timerIntervalId = 0
 
 const imgLoading = '<img src="/images/loading.gif" height="11" width="16">'
 
@@ -34,55 +31,61 @@ const handleError = (err) => {
   toggleSubmitButton(false)
 }
 
-const handleResponse = (data = []) => {
-  let out = ''
+const handleResponse = async (data = []) => {
+  document.querySelector('#results').innerHTML = data
+    .map(
+      (value, index) =>
+        `<tr><td class="r">${index + 1}</td><td>${value}</td>` +
+        `<td class="c" id="loading${index}">${
+          index < requestLimit ? imgLoading : 'Deferred'
+        }</td></tr>`
+    )
+    .join('')
 
-  data.forEach((value, index) => {
-    out += `<tr><td class="r">${
-      index + 1
-    }</td><td>${value}</td><td class="c" id="loading${index}">${
-      index < requestLimit ? imgLoading : 'Deferred'
-    }</td></tr>`
-
-    if (index < requestLimit) {
-      // Request the validation service for each uri with specified delay
-      setTimeout(validate.bind(this, index, value), delay * index)
-
-      // We have added a new timer
-      activeTimers++
+  // Validate sequentially, not all on timers: W3C rate-limits bursts
+  // with 429s, and a queue lets a retry pause the batch instead of
+  // piling more requests onto an already throttled service.
+  for (const [index, value] of data.entries()) {
+    if (index >= requestLimit) {
+      break
     }
-  })
+    await validate(index, value)
+    await new Promise((resolve) => setTimeout(resolve, delay))
+  }
 
-  document.querySelector('#results').innerHTML = out
+  toggleSubmitButton(false)
 }
 
-const validate = (index, uri) => {
-  getJson(`${apiValidator}?url=${encodeURIComponent(uri)}`)
-    .then((data) => {
-      document.querySelector(`#loading${index}`).innerHTML = `<a href="${
-        data.report
-      }" target="_blank" rel="noopener noreferrer" style="color:${
-        data.valid == 'Passed' ? '#006400' : '#B00'
-      }">${data.valid || data.error}</a>`
-    })
-    .catch((err) => {
-      // Show the failure instead of leaving the spinner (and the
-      // disabled submit button) stuck forever
-      document.querySelector(
-        `#loading${index}`
-      ).innerHTML = `<span style="color:#B00">${err.message}</span>`
-    })
-    .finally(() => {
-      // Update timer count and check for remaining
-      activeTimers--
-      checkTimers()
-    })
+const validate = async (index, uri) => {
+  try {
+    const data = await getJsonWithRetry(
+      `${apiValidator}?url=${encodeURIComponent(uri)}`
+    )
+    document.querySelector(`#loading${index}`).innerHTML = `<a href="${
+      data.report
+    }" target="_blank" rel="noopener noreferrer" style="color:${
+      data.valid == 'Passed' ? '#006400' : '#B00'
+    }">${data.valid == 'Passed' ? 'Passed' : data.error}</a>`
+  } catch (err) {
+    // Show the failure instead of leaving the spinner (and the
+    // disabled submit button) stuck forever
+    document.querySelector(
+      `#loading${index}`
+    ).innerHTML = `<span style="color:#B00">${err.message}</span>`
+  }
 }
 
-const checkTimers = () => {
-  if (activeTimers < 1) {
-    toggleSubmitButton(false)
-    clearInterval(timerIntervalId)
+// W3C rate-limits bursts with 429; wait and retry a couple of times
+// instead of failing the whole batch run.
+const getJsonWithRetry = async (url, attempt = 0) => {
+  try {
+    return await getJson(url)
+  } catch (err) {
+    if (err.status !== 429 || attempt >= 4) {
+      throw err
+    }
+    await new Promise((resolve) => setTimeout(resolve, 10000))
+    return getJsonWithRetry(url, attempt + 1)
   }
 }
 
@@ -92,7 +95,9 @@ const toggleSubmitButton = (disabled = false) =>
 const getJson = (url) =>
   fetch(url).then((res) => {
     if (!res.ok) {
-      throw new Error(`${res.status} ${res.statusText}`)
+      const err = new Error(`${res.status} ${res.statusText}`)
+      err.status = res.status
+      throw err
     }
     return res.json()
   })
