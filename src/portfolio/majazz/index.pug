@@ -14,6 +14,6 @@ p A page for the amateur choir&nbsp;
 // more
 
 ul.screenshots
-  each image in ['1-front.png','2-calendar.png','3-pictures.png','4-sound-clips.png','5-contact.png','6-links.png']
+  each image, alt in {'1-front.png': 'MaJazz choir website front page', '2-calendar.png': 'MaJazz website calendar page', '3-pictures.png': 'MaJazz website pictures page', '4-sound-clips.png': 'MaJazz website sound clips page', '5-contact.png': 'MaJazz website contact page', '6-links.png': 'MaJazz website links page'}
     li
-      +picture(`screens/${image}`, 400, 334, image.replace(/\d-([\w-]+)\.png/, "$1").replace(/-/g, " "), false)(class="frame")
+      +picture(`screens/${image}`, 400, 334, alt, false)(class="frame")
