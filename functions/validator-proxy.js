@@ -1,6 +1,8 @@
 const https = require('https')
 
-const api = 'https://validator.nu/?level=error&out=json&doc='
+// validator.nu (the old Nu Html Checker host) now answers 502; the
+// official W3C service serves the same API at validator.w3.org/nu/.
+const api = 'https://validator.w3.org/nu/?level=error&out=json&doc='
 
 const fetchJson = (url) =>
   new Promise((resolve, reject) => {
@@ -23,29 +25,42 @@ const fetchJson = (url) =>
       .on('error', (err) => reject(err))
   })
 
-exports.handler = (event, context, callback) => {
-  const url = `${api}${event.queryStringParameters.url}`
+// Async handler: callback-based handlers were removed in Node.js 24,
+// which Netlify functions now run on (they 502 with
+// Runtime.CallbackHandlerDeprecated).
+exports.handler = async (event) => {
+  const doc = event.queryStringParameters?.url
+  if (!doc) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Missing url' }) }
+  }
 
-  fetchJson(url)
-    .then((data) => {
-      const response = {
-        valid: data.messages.length ? 'Failed' : 'Passed',
-        error: `${data.messages.length} error(s)`,
-        report: url.replace('&out=json', ''),
-      }
+  // queryStringParameters arrive decoded, so re-encode before appending,
+  // otherwise a doc URL with its own query string breaks the API call.
+  const url = `${api}${encodeURIComponent(doc)}`
 
-      callback(null, {
-        statusCode: 200,
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json; chartset=utf-8',
-          'Access-Control-Allow-Origin': '*',
-        },
-        body: JSON.stringify(response),
-      })
-    })
-    .catch((err) => {
-      console.error(err.message)
-      callback(err)
-    })
+  try {
+    const data = await fetchJson(url)
+    const response = {
+      valid: data.messages.length ? 'Failed' : 'Passed',
+      error: `${data.messages.length} error(s)`,
+      report: url.replace('&out=json', ''),
+    }
+
+    return {
+      statusCode: 200,
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json; charset=utf-8',
+        'Access-Control-Allow-Origin': '*',
+      },
+      body: JSON.stringify(response),
+    }
+  } catch (err) {
+    console.error(err.message)
+    return {
+      statusCode: 502,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ error: err.message }),
+    }
+  }
 }

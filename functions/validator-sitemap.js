@@ -30,27 +30,36 @@ const parseUrlsFromXml = (xml) =>
 const parseUrlsFromTxt = (txt) =>
   [...txt.matchAll(/(https?:\/\/.+?)$/gim)].map(([, g1]) => g1)
 
-exports.handler = (event, context, callback) => {
-  const url = event.queryStringParameters.url
+// Async handler: callback-based handlers were removed in Node.js 24,
+// which Netlify functions now run on (they 502 with
+// Runtime.CallbackHandlerDeprecated).
+exports.handler = async (event) => {
+  const url = event.queryStringParameters?.url
+  if (!url) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Missing url' }) }
+  }
 
-  fetchRaw(url)
-    .then((data) => {
-      const response = data.includes('<?xml')
-        ? parseUrlsFromXml(data)
-        : parseUrlsFromTxt(data)
+  try {
+    const data = await fetchRaw(url)
+    const response = data.includes('<?xml')
+      ? parseUrlsFromXml(data)
+      : parseUrlsFromTxt(data)
 
-      callback(null, {
-        statusCode: 200,
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json; chartset=utf-8',
-          'Access-Control-Allow-Origin': '*',
-        },
-        body: JSON.stringify(response),
-      })
-    })
-    .catch((err) => {
-      console.error(err.message)
-      callback(err)
-    })
+    return {
+      statusCode: 200,
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json; charset=utf-8',
+        'Access-Control-Allow-Origin': '*',
+      },
+      body: JSON.stringify(response),
+    }
+  } catch (err) {
+    console.error(err.message)
+    return {
+      statusCode: 502,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ error: err.message }),
+    }
+  }
 }

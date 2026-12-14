@@ -57,17 +57,26 @@ const handleResponse = (data = []) => {
 }
 
 const validate = (index, uri) => {
-  getJson(`${apiValidator}?url=${encodeURIComponent(uri)}`).then((data) => {
-    document.querySelector(`#loading${index}`).innerHTML = `<a href="${
-      data.report
-    }" target="_blank" rel="noopener noreferrer" style="color:${
-      data.valid == 'Passed' ? '#006400' : '#B00'
-    }">${data.valid || data.error}</a>`
-
-    // Update timer count and check for remaining
-    activeTimers--
-    checkTimers()
-  })
+  getJson(`${apiValidator}?url=${encodeURIComponent(uri)}`)
+    .then((data) => {
+      document.querySelector(`#loading${index}`).innerHTML = `<a href="${
+        data.report
+      }" target="_blank" rel="noopener noreferrer" style="color:${
+        data.valid == 'Passed' ? '#006400' : '#B00'
+      }">${data.valid || data.error}</a>`
+    })
+    .catch((err) => {
+      // Show the failure instead of leaving the spinner (and the
+      // disabled submit button) stuck forever
+      document.querySelector(
+        `#loading${index}`
+      ).innerHTML = `<span style="color:#B00">${err.message}</span>`
+    })
+    .finally(() => {
+      // Update timer count and check for remaining
+      activeTimers--
+      checkTimers()
+    })
 }
 
 const checkTimers = () => {
