@@ -14,7 +14,7 @@ p
   | , which of course, by todays standards, should be replaced by proper JavaScript. Menu also relies on HTML frames which would be completely unacceptable by modern standards.
 // more
 ul.screenshots
-  each image, alt in {'About.png': 'Cortex Facaderens about page', 'Content.png': 'Cortex Facaderens content page', 'Front.png': 'Cortex Facaderens front page'}
+  each alt, image in {'About.png': 'Cortex Facaderens about page', 'Content.png': 'Cortex Facaderens content page', 'Front.png': 'Cortex Facaderens front page'}
     li
       h4= image.replace('.png', '')
       +picture(`screens/${image}`, 400, 259, alt, false)(class="frame")
