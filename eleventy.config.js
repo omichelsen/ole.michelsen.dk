@@ -41,8 +41,7 @@ export default function (eleventyConfig) {
     if (this.page.url.startsWith('/portfolio/')) {
       cssManager.addToPage(this.page.url, readFileSync(portfolioCssPath, 'utf8'))
     }
-    // The tools partial currently only styles the CSP tool.
-    if (this.page.url === '/tools/csp/') {
+    if (this.page.url.startsWith('/tools/')) {
       cssManager.addToPage(this.page.url, readFileSync(toolsCssPath, 'utf8'))
     }
     // Prism highlighting is only used in blog posts and the base64 tool.
