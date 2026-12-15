@@ -1,5 +1,3 @@
-autosize(document.querySelectorAll('textarea'))
-
 const elmInput = document.getElementById('input')
 const elmOutput = document.getElementById('output')
 const elmStats = document.getElementById('stats')
@@ -31,7 +29,6 @@ const handleSubmit = async (event) => {
     elmOutput.value = output
     elmStats.innerText = `Reduced input size from ${inputSize} to ${outputSize} (${savings}%)`
 
-    autosize.update(elmOutput)
   }
 }
 

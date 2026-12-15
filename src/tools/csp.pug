@@ -32,7 +32,6 @@ form#csp-form
     each field in fields
       dt= field
       dd
-        textarea(name=field id=field rows="1")
+        textarea.auto-grow(name=field id=field rows="1")
 
-script(src=global.libs.autosize)
 script(src="/scripts/csp.js")

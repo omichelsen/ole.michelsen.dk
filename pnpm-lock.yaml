@@ -188,9 +188,6 @@ importers:
       '@11ty/eleventy-fetch':
         specifier: ^6.0.1
         version: 6.0.1(supports-color@7.2.0)
-      autosize:
-        specifier: ^6.0.1
-        version: 6.0.1
       clean-css:
         specifier: ^5.3.3
         version: 5.3.3
@@ -817,9 +814,6 @@ packages:
     hasBin: true
     peerDependencies:
       postcss: ^8.1.0
-
-  autosize@6.0.1:
-    resolution: {integrity: sha512-f86EjiUKE6Xvczc4ioP1JBlWG7FKrE13qe/DxBCpe8GCipCq2nFw73aO8QEBKHfSbYGDN5eB9jXWKen7tspDqQ==}
 
   b4a@1.9.1:
     resolution: {integrity: sha512-wQ4kgHP47WD4hWCOU8O5F+uqRpalCJLHxWmuY8KSjg2TttSIe7UP/MRvXHQi7jiV5B6N0aVWnMEZed0rDYtGdg==}
@@ -3110,8 +3104,6 @@ snapshots:
       picocolors: 1.1.1
       postcss: 8.5.35
       postcss-value-parser: 4.2.0
-
-  autosize@6.0.1: {}
 
   b4a@1.9.1: {}
 

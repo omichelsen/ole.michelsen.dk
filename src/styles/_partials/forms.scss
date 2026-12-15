@@ -15,6 +15,12 @@ textarea[readonly] {
 	background: var(--form-disabled-background);
 }
 
+// Auto-growing textareas, replacing the autosize.js library.
+// Older browsers ignore field-sizing and get a fixed-height field.
+textarea.auto-grow {
+	field-sizing: content;
+}
+
 input[disabled],
 textarea[disabled] {
 	color: var(--form-disabled-color);

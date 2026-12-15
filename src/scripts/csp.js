@@ -63,7 +63,6 @@ function parseFile(file, result) {
   } else if (config.indexOf('name="Content-Security-Policy"') > -1) {
     parseIis(config)
   }
-  autosize.update(elmList)
 }
 
 function onFileChange(files) {
@@ -144,7 +143,6 @@ function init() {
     elm.addEventListener('change', onInputChange)
   })
 
-  autosize(elmList)
 
   fillInput({
     'default-src': "'self'",

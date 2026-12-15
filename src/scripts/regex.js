@@ -1,5 +1,3 @@
-autosize(document.querySelectorAll('textarea'))
-
 const elmPattern = document.getElementById('pattern')
 const elmInput = document.getElementById('input')
 const elmReplace = document.getElementById('replace')
@@ -40,7 +38,6 @@ const handleFormInput = (event, doReplace) => {
     elmMatches.value = err
   }
 
-  autosize.update(elmMatches)
 }
 
 // Bind form event listeners

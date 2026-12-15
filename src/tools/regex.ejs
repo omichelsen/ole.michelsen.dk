@@ -15,14 +15,14 @@ dateModified: 2020-07-07
     <div>
       <label>
         <b>Regex pattern:</b><br>
-        <textarea autofocus class="text" id="pattern" style="width:100%" tabindex="1" required></textarea>
+        <textarea autofocus class="text auto-grow" id="pattern" style="width:100%" tabindex="1" required></textarea>
       </label>
     </div>
 
     <div>
       <label>
         <b>Replace:</b><br>
-        <textarea class="text" id="replace" style="width:100%" tabindex="3"></textarea>
+        <textarea class="text auto-grow" id="replace" style="width:100%" tabindex="3"></textarea>
       </label>
     </div>
 
@@ -30,7 +30,7 @@ dateModified: 2020-07-07
       <p>
       <label>
         <b>Test input:</b><br>
-        <textarea class="text" id="input" style="width:100%" tabindex="2" required></textarea>
+        <textarea class="text auto-grow" id="input" style="width:100%" tabindex="2" required></textarea>
       </label>
     </div>
 
@@ -38,7 +38,7 @@ dateModified: 2020-07-07
       <p>
       <label>
         <b>Matches:</b><br>
-        <textarea class="text" id="matches" style="width:100%" tabindex="10" readonly></textarea>
+        <textarea class="text auto-grow" id="matches" style="width:100%" tabindex="10" readonly></textarea>
       </label>
     </div>
   </div>
@@ -171,5 +171,4 @@ dateModified: 2020-07-07
   </div>
 </section>
 
-<script src="<%- global.libs.autosize %>"></script>
 <script src="/scripts/regex.js"></script>
