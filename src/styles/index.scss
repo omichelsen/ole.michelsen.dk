@@ -3,7 +3,6 @@
 /* Reset
  ------------------------------------------ */
 @use '_partials/reset';
-@use '_partials/prism';
 @use '_partials/colors';
 @use '_partials/code';
 @use '_partials/design';
@@ -13,4 +12,3 @@
 @use '_partials/forms';
 @use '_partials/tables';
 @use '_partials/print';
-@use '_partials/tools';

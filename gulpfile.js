@@ -63,6 +63,8 @@ export const styles = () =>
       './src/styles/portfolio.scss',
       './src/styles/blog.scss',
       './src/styles/photos.scss',
+      './src/styles/prism.scss',
+      './src/styles/tools.scss',
     ])
     .pipe(sass().on('error', sass.logError))
     .pipe(autoprefixer())

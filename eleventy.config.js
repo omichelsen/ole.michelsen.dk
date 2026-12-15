@@ -14,6 +14,8 @@ export default function (eleventyConfig) {
   const portfolioCssPath = path.join(process.cwd(), 'src/styles/portfolio.css')
   const blogCssPath = path.join(process.cwd(), 'src/styles/blog.css')
   const photosCssPath = path.join(process.cwd(), 'src/styles/photos.css')
+  const prismCssPath = path.join(process.cwd(), 'src/styles/prism.css')
+  const toolsCssPath = path.join(process.cwd(), 'src/styles/tools.css')
 
   // Pug does not support paired shortcodes in this setup, so we add global CSS
   // to each page bundle here.
@@ -38,6 +40,17 @@ export default function (eleventyConfig) {
     }
     if (this.page.url.startsWith('/portfolio/')) {
       cssManager.addToPage(this.page.url, readFileSync(portfolioCssPath, 'utf8'))
+    }
+    // The tools partial currently only styles the CSP tool.
+    if (this.page.url === '/tools/csp/') {
+      cssManager.addToPage(this.page.url, readFileSync(toolsCssPath, 'utf8'))
+    }
+    // Prism highlighting is only used in blog posts and the base64 tool.
+    if (
+      this.page.url.startsWith('/blog/') ||
+      this.page.url === '/tools/base64/'
+    ) {
+      cssManager.addToPage(this.page.url, readFileSync(prismCssPath, 'utf8'))
     }
     if (this.page.url.startsWith('/blog/')) {
       cssManager.addToPage(this.page.url, readFileSync(blogCssPath, 'utf8'))
