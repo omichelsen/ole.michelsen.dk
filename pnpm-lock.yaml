@@ -185,9 +185,6 @@ importers:
 
   .:
     dependencies:
-      '@11ty/eleventy-fetch':
-        specifier: ^6.0.1
-        version: 6.0.1(supports-color@7.2.0)
       clean-css:
         specifier: ^5.3.3
         version: 5.3.3
@@ -252,10 +249,6 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@11ty/eleventy-fetch@6.0.1':
-    resolution: {integrity: sha512-kY5LcMhBnlnyVo/xUn/RpYKDXtXk4W8JnCdCaTZAyJq8L5f1qgVWFfs41wCawNxLglg6dZG1F5g9EEk3kzauig==}
-    engines: {node: '>=22'}
-
   '@11ty/eleventy-plugin-bundle@3.0.7':
     resolution: {integrity: sha512-QK1tRFBhQdZASnYU8GMzpTdsMMFLVAkuU0gVVILqNyp09xJJZb81kAS3AFrNrwBCsgLxTdWHJ8N64+OTTsoKkA==}
     engines: {node: '>=18'}
@@ -273,10 +266,6 @@ packages:
 
   '@11ty/eleventy-utils@2.0.7':
     resolution: {integrity: sha512-6QE+duqSQ0GY9rENXYb4iPR4AYGdrFpqnmi59tFp9VrleOl0QSh8VlBr2yd6dlhkdtj7904poZW5PvGr9cMiJQ==}
-    engines: {node: '>=18'}
-
-  '@11ty/eleventy-utils@3.1.0':
-    resolution: {integrity: sha512-yjszq5MlZzHhg9hSTRG2fKq5ynxYLE76DpapJVVYJ31VK+veR2ymFQb06oo4AQ8REze6WpDMiokegxHzI4oNkg==}
     engines: {node: '>=18'}
 
   '@11ty/eleventy@3.1.8':
@@ -632,10 +621,6 @@ packages:
   '@pkgr/core@0.3.6':
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
-
-  '@rgrove/parse-xml@5.2.0':
-    resolution: {integrity: sha512-UDu4Ha/ZAEI0O/Vw869KWwMM0gksSO6GY217cPO9MsEeAq9Nkj3ISB5gVZZimoUAy0NOPurf4zTMNJg4njEz2w==}
-    engines: {node: '>=22.12.0'}
 
   '@sindresorhus/slugify@2.2.1':
     resolution: {integrity: sha512-MkngSCRZ8JdSOCHRaYd+D01XhvU3Hjy6MGl06zhOk614hp9EOAp5gIkBeQg7wtmxpitU6eAL4kdiRMcJa2dlrw==}
@@ -1874,10 +1859,6 @@ packages:
     resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
     engines: {node: '>=10'}
 
-  p-queue@10.0.0:
-    resolution: {integrity: sha512-P2wrCri3bhGLPo3kX7qYVXbo/5GvaVATU0DpO24CbeT53Y4z35t8JUWku04ERpXHUYB5rPMi3TkWE3fmJgx5rA==}
-    engines: {node: '>=22'}
-
   parse-filepath@1.0.2:
     resolution: {integrity: sha512-FwdRXKCohSVeXqwtYonZTXtbGJKrn+HNyWDYVcp5yuJlesTwNH4rsmRZ+GrKAPJ5bLpRxESMeS+Rl0VCHRvB2Q==}
     engines: {node: '>=0.8'}
@@ -2435,16 +2416,6 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@11ty/eleventy-fetch@6.0.1(supports-color@7.2.0)':
-    dependencies:
-      '@11ty/eleventy-utils': 3.1.0
-      '@rgrove/parse-xml': 5.2.0
-      debug: 4.4.3(supports-color@7.2.0)
-      flatted: 3.6.1
-      p-queue: 10.0.0
-    transitivePeerDependencies:
-      - supports-color
-
   '@11ty/eleventy-plugin-bundle@3.0.7(posthtml@0.16.7)(supports-color@7.2.0)':
     dependencies:
       '@11ty/eleventy-utils': 2.0.7
@@ -2470,8 +2441,6 @@ snapshots:
       prismjs: 1.30.0
 
   '@11ty/eleventy-utils@2.0.7': {}
-
-  '@11ty/eleventy-utils@3.1.0': {}
 
   '@11ty/eleventy@3.1.8(chokidar@3.6.0)(supports-color@7.2.0)':
     dependencies:
@@ -2908,8 +2877,6 @@ snapshots:
     optional: true
 
   '@pkgr/core@0.3.6': {}
-
-  '@rgrove/parse-xml@5.2.0': {}
 
   '@sindresorhus/slugify@2.2.1':
     dependencies:
@@ -4208,8 +4175,6 @@ snapshots:
   p-locate@5.0.0:
     dependencies:
       p-limit: 3.1.0
-
-  p-queue@10.0.0: {}
 
   parse-filepath@1.0.2:
     dependencies:

@@ -21,7 +21,6 @@
     "watch": "gulp watch"
   },
   "dependencies": {
-    "@11ty/eleventy-fetch": "^6.0.1",
     "clean-css": "^5.3.3",
     "terser": "^5.51.4"
   },
