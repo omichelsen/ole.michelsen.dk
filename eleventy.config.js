@@ -5,7 +5,6 @@ import syntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight'
 import { execFileSync } from 'child_process'
 import { readFileSync } from 'fs'
 import path from 'path'
-// import cacheBuster from '@mightyplow/eleventy-plugin-cache-buster'
 
 export default function (eleventyConfig) {
   const siteCssPath = path.join(process.cwd(), 'src/styles/index.css')
@@ -51,7 +50,6 @@ export default function (eleventyConfig) {
 
   eleventyConfig.setQuietMode(true)
 
-  // eleventyConfig.addPlugin(cacheBuster({ outputDirectory: 'public' }))
   eleventyConfig.addPlugin(bundlePlugin, { bundles: false })
   eleventyConfig.addBundle('css', { delayed: true })
   eleventyConfig.addPlugin(ejsPlugin)
