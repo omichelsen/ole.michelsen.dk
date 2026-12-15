@@ -73,7 +73,7 @@ a,
     color: var(--primary);
   }
   &:active {
-    color: #000;
+    color: var(--color-title);
   }
 }
 
@@ -242,7 +242,7 @@ sup a {
     vertical-align: super;
 
     &:target {
-      background-color: #def;
+      background-color: light-dark(#def, #234);
     }
   }
 

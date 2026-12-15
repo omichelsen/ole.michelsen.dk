@@ -1,5 +1,10 @@
 extends /layouts/base.pug
 
+block styles
+  //- Base64 page has prism code blocks; same dark theme as blog.
+  if page.fileSlug === 'base64'
+    link(rel="stylesheet" href=global.libs.prismokadiacss media="screen and (prefers-color-scheme: dark)")
+
 block content
   .content
     h1 Tools
