@@ -7,6 +7,12 @@
 	width: 100%;
 }
 
+// Let columns shrink below content min-width (e.g. a textarea
+// holding one long unbroken line) instead of blowing out the page.
+.grid > * {
+	min-width: 0;
+}
+
 .grid.col-3 {
 	grid-template-columns: 1fr 1fr 1fr;
 }

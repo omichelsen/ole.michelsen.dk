@@ -19,6 +19,10 @@ textarea[readonly] {
 // Older browsers ignore field-sizing and get a fixed-height field.
 textarea.auto-grow {
 	field-sizing: content;
+	// Grow vertically only: never wider than the container,
+	// even with long unbroken lines (minified code, CSP hashes).
+	min-width: 0;
+	max-width: 100%;
 }
 
 input[disabled],
