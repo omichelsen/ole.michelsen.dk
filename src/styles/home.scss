@@ -41,7 +41,7 @@
   }
 
   .panels {
-    grid-gap: 0;
+    gap: 0;
 
     > * {
       margin: 0;
@@ -63,7 +63,7 @@
     }
 
     .profileTitle {
-      @include dark-mode;
+      color-scheme: dark;
       background: Maroon; // not --primary we always want this color
 
       &,
@@ -77,7 +77,7 @@
     }
 
     .photosTitle {
-      @include dark-mode;
+      color-scheme: dark;
       background: #292929;
 
       &,
@@ -88,7 +88,7 @@
 
     .photosDetails {
       .grid {
-        grid-gap: 0;
+        gap: 0;
       }
 
       .tile {

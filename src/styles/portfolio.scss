@@ -19,7 +19,7 @@
       max-width: calc(100% - #{$spacing * 2});
       background: #efefef;
       border: 1px solid #ddd;
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       color: #aaa;
       text-align: center;
       text-decoration: none;
@@ -66,13 +66,13 @@
     }
 
     .date {
-      color: #888;
+      color: var(--color-muted);
       font-size: 12px;
       margin-bottom: 2px;
     }
 
     .tags {
-      color: #999;
+      color: var(--color-faint);
       font-size: 11px;
       letter-spacing: 0.09em;
       text-transform: uppercase;
@@ -81,10 +81,7 @@
     .title {
       color: #000;
       font:
-        600 19px 'Helvetica Neue',
-        Helvetica,
-        Arial,
-        sans-serif;
+        600 19px var(--font-heading);
       letter-spacing: -0.01em;
       margin: 1px 0 3px;
       -webkit-text-size-adjust: 100%;
@@ -94,8 +91,8 @@
   .frame {
     box-sizing: border-box;
     padding: 5px;
-    border-radius: 16px;
-    border: 2px solid #ccc;
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--form-border);
   }
 
   .screenshots {

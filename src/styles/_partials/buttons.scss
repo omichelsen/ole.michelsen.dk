@@ -14,13 +14,13 @@
 		border-color: Maroon;
 	}
 	&[disabled] {
-		color: #999;
-		border-color: #DDD;
+		color: var(--color-faint);
+		border-color: var(--form-border);
 		cursor: default;
 	}
 	&[disabled]:hover {
-		color: #999;
-		border-color: #DDD;
-		background: linear-gradient(#FAFAFA, #DDD);
+		color: var(--color-faint);
+		border-color: var(--form-border);
+		background: var(--button-disabled-background);
 	}
 }

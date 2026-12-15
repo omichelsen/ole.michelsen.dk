@@ -9,7 +9,7 @@ pre[class*="language-"] {
 	color: black;
 	background: none;
 	text-shadow: 0 1px white;
-	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-family: var(--code-font-family);
 	font-size: var(--code-font-size) !important; // overwrite dark mode theme
 	text-align: left;
 	white-space: pre;

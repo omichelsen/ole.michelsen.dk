@@ -5,7 +5,7 @@ body {
   height: 100%; /* needed for #footer placement */
   background-color: var(--background-color);
   color: var(--color);
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 300;
   line-height: 24px;
@@ -20,7 +20,7 @@ h6 {
   clear: both;
   margin: 0 0 15px 0;
   color: var(--color);
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--font-heading);
   font-weight: 200;
   line-height: 1.5em;
 }
@@ -64,10 +64,6 @@ a,
   }
 }
 
-.a {
-  color: SteelBlue;
-}
-
 .iconLink {
   margin: 0 5px;
   color: var(--color);
@@ -109,14 +105,9 @@ hr {
   margin-bottom: 24px;
 }
 
-.bulleted,
-.numbered {
+.bulleted {
   margin-left: 2em;
   list-style: square;
-}
-
-.numbered {
-  list-style: decimal;
 }
 
 .horizontal {
@@ -157,17 +148,17 @@ dl {
 kbd {
   display: inline-block;
   padding: 5px 5px 3px 5px;
-  background: linear-gradient(#fefefe, #e7e7e7);
-  border: 1px solid #cfcfcf;
-  border-radius: 2px;
-  color: #000;
-  font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  background: var(--kbd-background);
+  border: 1px solid var(--kbd-border);
+  border-radius: var(--radius);
+  color: var(--kbd-color);
+  font-family: var(--code-font-family);
   font-size: 11px;
   line-height: 10px;
 }
 
 time {
-  color: #999;
+  color: var(--color-faint);
   font-size: smaller;
 }
 
@@ -208,15 +199,11 @@ p > .floatright {
 }
 
 .page-break {
-  page-break-before: always;
-}
-
-.form-element {
-  @include form-element;
+  break-before: page;
 }
 
 .tags {
-  color: #888;
+  color: var(--color-muted);
   font: normal 12px Georgia;
   letter-spacing: 0.15em;
   text-shadow: 1px 1px rgba(255, 255, 255, 0.1);
@@ -242,20 +229,10 @@ sup a {
   text-decoration: none;
 }
 
-.icon {
-  display: inline-block;
-  vertical-align: text-bottom;
-}
-
-.inlineIcon {
-  width: 1em;
-  height: 1em;
-}
-
 #footnotes {
   margin-top: 2em;
-  color: #666;
-  border-top: 1px solid #999;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-faint);
 
   li {
     margin-bottom: 0.5em;

@@ -5,7 +5,7 @@ $travel-map-image-spacing: 3px;
 
 .photos {
   &.index {
-    @include dark-mode;
+    color-scheme: dark;
 
     body {
       @include responsive-background('hero', '/photos/index/converted/');
