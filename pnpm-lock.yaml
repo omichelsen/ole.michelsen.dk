@@ -207,6 +207,9 @@ importers:
       '@11ty/eleventy-plugin-syntaxhighlight':
         specifier: 5.0.2
         version: 5.0.2
+      eslint:
+        specifier: ^10.17.0
+        version: 10.17.0(supports-color@7.2.0)
       eslint-config-omichelsen:
         specifier: ^2.0.0
         version: 2.0.0(supports-color@7.2.0)

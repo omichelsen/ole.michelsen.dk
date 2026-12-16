@@ -31,6 +31,7 @@
     "@11ty/eleventy-plugin-ejs": "^1.0.0",
     "@11ty/eleventy-plugin-pug": "^1.0.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "5.0.2",
+    "eslint": "^10.17.0",
     "eslint-config-omichelsen": "^2.0.0",
     "gulp": "^5.0.1",
     "gulp-autoprefixer": "10.0.0",
