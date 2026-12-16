@@ -17,7 +17,7 @@
     "prebuild": "pnpm run styles",
     "start": "pnpm run styles && eleventy --serve",
     "styles": "gulp styles",
-    "test": "./test.sh",
+    "test": "node test.mjs",
     "watch": "gulp watch"
   },
   "dependencies": {
