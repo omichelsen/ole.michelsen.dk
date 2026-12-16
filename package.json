@@ -14,6 +14,7 @@
   "scripts": {
     "build": "eleventy",
     "dev": "netlify dev",
+    "lint": "eslint .",
     "prebuild": "pnpm run styles",
     "start": "pnpm run styles && eleventy --serve",
     "styles": "gulp styles",
