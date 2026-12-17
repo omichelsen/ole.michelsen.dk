@@ -54,10 +54,6 @@ Scans all photos in `exif/` for EXIF data and outputs to `src/_data/exif.json` t
 
 - `./photos-exif-to-json.sh -i ./src/photos/travel-map/converted -o ./src/_data/exif.json`
 
-#### `gulp flickr`
-
-Downloads a list of Flickr albums for Photos to `src/_data/flickr.json`.
-
 #### `gulp github`
 
 Downloads a list of repositories for Profile to `src/_data/github.json`.

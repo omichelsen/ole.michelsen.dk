@@ -16,23 +16,6 @@ const writeJson = async (file, url, options, transform) => {
 	await writeFile(`./src/_data/${file}`, `${JSON.stringify(data, null, 2)}\n`)
 }
 
-export const flickr = () =>
-	writeJson(
-		'flickr.json',
-		'https://api.flickr.com/services/rest/?method=flickr.photosets.getList&api_key=62b36a8cf6e44b19d379f36b51bb4535&format=json&nojsoncallback=1&user_id=16324363@N07&primary_photo_extras=url_s',
-		undefined,
-		(json) =>
-			json.photosets.photoset.map((set) => ({
-				id: set.id,
-				title: set.title._content,
-				thumbnail: {
-					url: set.primary_photo_extras.url_s,
-					width: set.primary_photo_extras.width_s,
-					height: set.primary_photo_extras.height_s,
-				},
-			}))
-	)
-
 export const github = () =>
 	writeJson(
 		'github.json',
