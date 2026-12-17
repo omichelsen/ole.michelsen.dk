@@ -2,21 +2,29 @@ import ejsPlugin from '@11ty/eleventy-plugin-ejs'
 import bundlePlugin from '@11ty/eleventy-plugin-bundle'
 import pugPlugin from '@11ty/eleventy-plugin-pug'
 import syntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight'
-import { execFileSync } from 'child_process'
-import { readFileSync } from 'fs'
+import autoprefixer from 'autoprefixer'
+import CleanCSS from 'clean-css'
 import path from 'path'
+import postcss from 'postcss'
+import * as sass from 'sass'
+
+// SCSS entry points compiled on demand and inlined into each page's
+// CSS bundle below. Cached per build; cleared on watch rebuilds.
+const cssCache = new Map()
+function compileCss(name) {
+	if (!cssCache.has(name)) {
+		const { css } = sass.compile(
+			path.join(process.cwd(), `src/styles/${name}.scss`)
+		)
+		const prefixed = postcss([autoprefixer()]).process(css, {
+			from: undefined,
+		}).css
+		cssCache.set(name, new CleanCSS().minify(prefixed).styles)
+	}
+	return cssCache.get(name)
+}
 
 export default function (eleventyConfig) {
-	const siteCssPath = path.join(process.cwd(), 'src/styles/index.css')
-	const notFoundCssPath = path.join(process.cwd(), 'src/styles/404.css')
-	const countdownCssPath = path.join(process.cwd(), 'src/styles/countdown.css')
-	const homeCssPath = path.join(process.cwd(), 'src/styles/home.css')
-	const portfolioCssPath = path.join(process.cwd(), 'src/styles/portfolio.css')
-	const blogCssPath = path.join(process.cwd(), 'src/styles/blog.css')
-	const photosCssPath = path.join(process.cwd(), 'src/styles/photos.css')
-	const prismCssPath = path.join(process.cwd(), 'src/styles/prism.css')
-	const toolsCssPath = path.join(process.cwd(), 'src/styles/tools.css')
-
 	// Pug does not support paired shortcodes in this setup, so we add global CSS
 	// to each page bundle here.
 	eleventyConfig.addTransform('bundle-global-css', function (content) {
@@ -30,40 +38,25 @@ export default function (eleventyConfig) {
 		const cssManager = eleventyConfig.getBundleManagers?.().css
 		if (!cssManager) return content
 
-		cssManager.addToPage(this.page.url, readFileSync(siteCssPath, 'utf8'))
-		if (this.page.url === '/404.html') {
-			cssManager.addToPage(this.page.url, readFileSync(notFoundCssPath, 'utf8'))
+		const url = this.page.url
+		cssManager.addToPage(url, compileCss('index'))
+		if (url === '/404.html') cssManager.addToPage(url, compileCss('404'))
+		if (url === '/tools/countdown/') {
+			cssManager.addToPage(url, compileCss('countdown'))
 		}
-		if (this.page.url === '/tools/countdown/') {
-			cssManager.addToPage(
-				this.page.url,
-				readFileSync(countdownCssPath, 'utf8')
-			)
+		if (url === '/') cssManager.addToPage(url, compileCss('home'))
+		if (url.startsWith('/portfolio/')) {
+			cssManager.addToPage(url, compileCss('portfolio'))
 		}
-		if (this.page.url === '/') {
-			cssManager.addToPage(this.page.url, readFileSync(homeCssPath, 'utf8'))
-		}
-		if (this.page.url.startsWith('/portfolio/')) {
-			cssManager.addToPage(
-				this.page.url,
-				readFileSync(portfolioCssPath, 'utf8')
-			)
-		}
-		if (this.page.url.startsWith('/tools/')) {
-			cssManager.addToPage(this.page.url, readFileSync(toolsCssPath, 'utf8'))
-		}
+		if (url.startsWith('/tools/'))
+			cssManager.addToPage(url, compileCss('tools'))
 		// Prism highlighting is only used in blog posts and the base64 tool.
-		if (
-			this.page.url.startsWith('/blog/') ||
-			this.page.url === '/tools/base64/'
-		) {
-			cssManager.addToPage(this.page.url, readFileSync(prismCssPath, 'utf8'))
+		if (url.startsWith('/blog/') || url === '/tools/base64/') {
+			cssManager.addToPage(url, compileCss('prism'))
 		}
-		if (this.page.url.startsWith('/blog/')) {
-			cssManager.addToPage(this.page.url, readFileSync(blogCssPath, 'utf8'))
-		}
-		if (this.page.url.startsWith('/photos/')) {
-			cssManager.addToPage(this.page.url, readFileSync(photosCssPath, 'utf8'))
+		if (url.startsWith('/blog/')) cssManager.addToPage(url, compileCss('blog'))
+		if (url.startsWith('/photos/')) {
+			cssManager.addToPage(url, compileCss('photos'))
 		}
 		return content
 	})
@@ -88,12 +81,9 @@ export default function (eleventyConfig) {
 	eleventyConfig.addWatchTarget('src/styles/**/*.scss')
 
 	eleventyConfig.on('eleventy.beforeWatch', (changedFiles = []) => {
-		const hasScssChanges = changedFiles.some((file) => file.endsWith('.scss'))
-		if (!hasScssChanges) {
-			return
+		if (changedFiles.some((file) => file.endsWith('.scss'))) {
+			cssCache.clear()
 		}
-
-		execFileSync('pnpm', ['run', 'styles'], { stdio: 'inherit' })
 	})
 
 	eleventyConfig.addCollection('blogDesc', (collectionApi) =>

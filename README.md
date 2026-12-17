@@ -54,13 +54,12 @@ Scans all photos in `exif/` for EXIF data and outputs to `src/_data/exif.json` t
 
 - `./photos-exif-to-json.sh -i ./src/photos/travel-map/converted -o ./src/_data/exif.json`
 
-#### `gulp github`
+#### `pnpm run github`
 
 Downloads a list of repositories for Profile to `src/_data/github.json`.
 
-#### `gulp styles`
-
-Parse SASS to CSS to `src/styles/index.css`.
+SCSS in `src/styles` is compiled and inlined into each page by
+`eleventy.config.js` at build time; there is no separate styles step.
 
 #### `photos-convert.sh`
 
