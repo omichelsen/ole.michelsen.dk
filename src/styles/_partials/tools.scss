@@ -25,6 +25,11 @@
 			pointer-events: none;
 
 			code {
+				// Override the generic pre code styling in code.scss;
+				// its padding breaks the overlay alignment when wrapping.
+				display: block;
+				padding: 0;
+				background: none;
 				font: inherit;
 			}
 		}

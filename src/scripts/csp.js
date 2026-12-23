@@ -13,6 +13,8 @@ var extraDescriptions = {
 		'Valid parents that may embed a page using <frame>, <iframe>, <object> or <embed>.',
 	'manifest-src': 'Sources for application manifest files.',
 	'navigate-to': 'URLs that the document can navigate to.',
+	'prefetch-src':
+		'Sources for resources loaded using <link rel="prefetch">. Deprecated; use default-src.',
 	'plugin-types':
 		'Valid MIME types for plugins invoked by <object> and <embed>.',
 	'report-to': 'Reporting group name for CSP violation reports.',
