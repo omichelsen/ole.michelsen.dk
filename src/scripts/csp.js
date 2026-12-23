@@ -79,11 +79,21 @@ function fieldFor(directive) {
 // into an object. Valueless directives map to ''.
 function parsePolicy(policy) {
 	var obj = {}
-	policy.split(';').forEach(function (item) {
+	var segments = policy.split(';')
+	segments.forEach(function (item, index) {
 		var parts = item.trim().split(/\s+/).filter(Boolean)
-		if (parts.length) {
-			obj[parts[0].toLowerCase()] = parts.slice(1).join(' ')
+		if (!parts.length) return
+		var directive = parts[0].toLowerCase()
+		// While typing in the raw field, the last segment may be a
+		// half-typed directive name; don't create a row for it until
+		// it is a known directive or terminated by a value or ';'.
+		var isLast = index === segments.length - 1
+		var known =
+			directive in extraDescriptions || document.getElementById(directive)
+		if (isLast && parts.length === 1 && !known && !/;\s*$/.test(policy)) {
+			return
 		}
+		obj[directive] = parts.slice(1).join(' ')
 	})
 	return obj
 }
