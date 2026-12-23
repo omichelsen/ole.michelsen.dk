@@ -11,7 +11,6 @@ var extraDescriptions = {
 	'form-action': 'URLs that can be used as the target of form submissions.',
 	'frame-ancestors':
 		'Valid parents that may embed a page using <frame>, <iframe>, <object> or <embed>.',
-	'manifest-src': 'Sources for application manifest files.',
 	'navigate-to': 'URLs that the document can navigate to.',
 	'prefetch-src':
 		'Sources for resources loaded using <link rel="prefetch">. Deprecated; use default-src.',
@@ -34,7 +33,6 @@ var extraDescriptions = {
 	'trusted-types': 'Allowlist of Trusted Types policy names.',
 	'upgrade-insecure-requests':
 		'Instructs browsers to rewrite HTTP URLs to HTTPS before fetching them.',
-	'worker-src': 'Sources for Worker, SharedWorker and ServiceWorker scripts.',
 }
 
 var format = 'apache'
