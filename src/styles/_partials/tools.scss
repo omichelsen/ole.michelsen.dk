@@ -1,37 +1,84 @@
 .tools {
-	#csp-output {
-		width: 100%;
-		padding: .2em .6em;
+	// Raw config with syntax coloring: highlighted <pre> behind a
+	// transparent textarea. Both must share font, padding and wrapping.
+	.csp-raw {
+		position: relative;
 		background: var(--code-background);
-		border: none;
 		border-radius: var(--radius);
-		font-family: var(--code-font-family);
-		font-size: var(--code-font-size);
-		line-height: 16px;
-		outline: 0;
-		overflow-x: scroll;
-		white-space: pre;
+
+		#csp-highlight,
+		#csp-output {
+			margin: 0;
+			padding: 0.4em 0.6em;
+			border: none;
+			font-family: var(--code-font-family);
+			font-size: var(--code-font-size);
+			line-height: 16px;
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+		}
+
+		#csp-highlight {
+			position: absolute;
+			inset: 0;
+			overflow: hidden;
+			pointer-events: none;
+
+			code {
+				font: inherit;
+			}
+		}
+
+		#csp-output {
+			position: relative;
+			display: block;
+			width: 100%;
+			background: transparent;
+			color: transparent;
+			caret-color: var(--color);
+			outline: 0;
+			resize: none;
+
+			&::selection {
+				background: rgba(128, 128, 128, 0.35);
+			}
+		}
 	}
 
 	#csp-list {
-		overflow: hidden;
-		> * {
-			// display: inline-block;
-			float: left;
+		.csp-row {
+			display: grid;
+			grid-template-columns: 110px 300px 1fr;
+			gap: 0 1em;
+			align-items: start;
 			margin: 5px 0;
 		}
-		dt {
-			clear: both;
-			padding: 0;
-			width: 100px;
 
-			&:before {
-				content: '\A';
+		dt {
+			padding: 0;
+		}
+
+		dd {
+			margin: 0;
+
+			textarea {
+				width: 100%;
 			}
 		}
-		dd textarea {
-			width: 300px;
-			max-width: 95%;
+
+		.csp-description {
+			color: var(--color-muted);
+			font-size: 13px;
+		}
+
+		@media (max-width: 700px) {
+			.csp-row {
+				grid-template-columns: 110px 1fr;
+			}
+
+			.csp-description {
+				grid-column: 2;
+			}
 		}
 	}
 }

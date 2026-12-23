@@ -50,8 +50,13 @@ export default function (eleventyConfig) {
 		}
 		if (url.startsWith('/tools/'))
 			cssManager.addToPage(url, compileCss('tools'))
-		// Prism highlighting is only used in blog posts and the base64 tool.
-		if (url.startsWith('/blog/') || url === '/tools/base64/') {
+		// Prism highlighting is used in blog posts, the base64 tool
+		// and the CSP generator's raw field.
+		if (
+			url.startsWith('/blog/') ||
+			url === '/tools/base64/' ||
+			url === '/tools/csp/'
+		) {
 			cssManager.addToPage(url, compileCss('prism'))
 		}
 		if (url.startsWith('/blog/')) cssManager.addToPage(url, compileCss('blog'))

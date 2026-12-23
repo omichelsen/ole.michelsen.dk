@@ -4,34 +4,50 @@ description: Create a content security policy (CSP) configuration for your webse
 date: 2015-07-17
 ---
 
-- var fields = ['default-src', 'connect-src', 'font-src', 'img-src', 'media-src', 'object-src', 'script-src', 'style-src', 'frame-src'];
+-
+	var fields = {
+		'default-src': 'Fallback for the other fetch directives when they are not specified.',
+		'connect-src': 'URLs that can be loaded using script interfaces, e.g. fetch, XHR and WebSocket.',
+		'font-src': 'Sources for fonts loaded using @font-face.',
+		'img-src': 'Sources for images and favicons.',
+		'media-src': 'Sources for media loaded using <audio> and <video> elements.',
+		'object-src': "Sources for <object>, <embed> and <applet> elements. Usually set to 'none'.",
+		'script-src': 'Sources for JavaScript, including inline scripts and eval if allowed.',
+		'style-src': 'Sources for stylesheets, including inline styles if allowed.',
+		'frame-src': 'Sources for nested browsing contexts, e.g. <frame> and <iframe>.',
+	};
 
 p This tool is for generating a valid Content Security Policy (CSP) configuration for your webserver. The Apache, nginx and IIS formats are supported. For an explanation of the different fields and their purpose, please refer to the article <a href="/blog/secure-your-website-with-content-security-policy/">Secure your website with Content Security Policy</a>.
 
-p If you would like to edit your existing configuration, you can upload it and generate a new <abbr title="Content Security Policy">CSP</abbr> string.
+p If you would like to edit your existing configuration, you can upload it, or paste it into the field below and edit either the raw config or the individual fields. Everything updates live.
 
-p
-  input#csp-output
+.csp-raw
+	pre#csp-highlight(aria-hidden="true")
+		code
+	textarea#csp-output.auto-grow(rows="1" spellcheck="false" aria-label="Raw CSP configuration")
 
 form#csp-form
-  .input-group
-    label
-      input(type="radio" name="format" value="apache" onchange="onRadioChange(this)" checked)
-      | Apache
-    label
-      input(type="radio" name="format" value="nginx" onchange="onRadioChange(this)")
-      | nginx
-    label
-      input#iis(type="radio" name="format" value="iis" onchange="onRadioChange(this)")
-      | IIS
-    label.upload-form-link.link
-      input(type="file" onchange="onFileChange(this.files)")
-      | Upload config file
+	.input-group
+		label
+			input(type="radio" name="format" value="apache" onchange="onRadioChange(this)" checked)
+			| Apache
+		label
+			input(type="radio" name="format" value="nginx" onchange="onRadioChange(this)")
+			| nginx
+		label
+			input#iis(type="radio" name="format" value="iis" onchange="onRadioChange(this)")
+			| IIS
+		label.upload-form-link.link
+			input(type="file" onchange="onFileChange(this.files)")
+			| Upload config file
 
-  dl#csp-list
-    each field in fields
-      dt= field
-      dd
-        textarea.auto-grow(name=field id=field rows="1")
+	dl#csp-list
+		each description, field in fields
+			.csp-row
+				dt
+					label(for=field)= field
+				dd
+					textarea.auto-grow(name=field id=field rows="1" spellcheck="false")
+				dd.csp-description= description
 
 script(src="/scripts/csp.js")
