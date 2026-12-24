@@ -131,12 +131,6 @@ function parseNginx(config) {
 	setRadioChecked('nginx')
 }
 
-function parseIis(config) {
-	var pattern = /<add name="Content-Security-Policy" value="(.+)"/im
-	fillInput(parseConfig(pattern, config))
-	setRadioChecked('iis')
-}
-
 function parseFile(file, result) {
 	var config = window.atob(result.substr(result.indexOf(',') + 1))
 	parseRaw(config, true)
@@ -170,8 +164,6 @@ function formatOutput(outputList) {
 		return formatApache(outputList)
 	} else if (format === 'nginx') {
 		return formatNginx(outputList)
-	} else if (format === 'iis') {
-		return formatIis(outputList)
 	}
 }
 
@@ -181,10 +173,6 @@ function formatApache(cspList) {
 
 function formatNginx(cspList) {
 	return `add_header Content-Security-Policy "${cspList.join('; ')}"`
-}
-
-function formatIis(cspList) {
-	return `<add name="Content-Security-Policy" value="${cspList.join('; ')}" />`
 }
 
 function onRadioChange(radio) {
@@ -211,15 +199,13 @@ function onInputChange() {
 	highlight()
 }
 
-// Raw -> fields. Accepts a bare policy string or an Apache, nginx or
-// IIS config line. The raw text itself is left untouched while typing.
+// Raw -> fields. Accepts a bare policy string or an Apache or
+// nginx config line. The raw text itself is left untouched while typing.
 function parseRaw(text, updateRaw) {
 	if (/^\s*Header\s/im.test(text)) {
 		parseApache(text)
 	} else if (/add_header\s+Content-Security-Policy/i.test(text)) {
 		parseNginx(text)
-	} else if (/name="Content-Security-Policy"/i.test(text)) {
-		parseIis(text)
 	} else {
 		fillInput(parsePolicy(text.replace(/^Content-Security-Policy:\s*/i, '')))
 	}
